@@ -25,9 +25,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-block:14px}
 .brand{font-size:20px;color:var(--green)}
 .days{display:flex;gap:4px;background:var(--mint);border-radius:999px;padding:4px}
-.days button{min-height:44px;padding-inline:18px;border-radius:999px;font-weight:500}
-.days button[aria-pressed=true]{background:var(--green);color:#fff}
-.days button:disabled{color:var(--soft);cursor:default}
+.days button{width:44px;height:44px;border-radius:999px;font-size:20px;text-align:center;color:var(--green)}
+.days button:hover:enabled{background:#fff}
+.days button:disabled{color:#a9bdb2;cursor:default}
+.days select{height:44px;max-width:100%;border:0;border-radius:999px;background:var(--green);color:#fff;padding-inline:16px;font:500 16px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+.days select option,.days select optgroup{color:var(--ink);background:#fff}
+.lead .date{font:700 clamp(19px,2.6vw,25px)/1.5 Alexandria,Tahoma,sans-serif;color:var(--green);margin:0 0 6px}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tabs button{border:1.5px solid var(--rule);border-radius:14px;padding:14px 18px;min-height:72px;line-height:1.5}
 .tabs b{display:block;font-size:clamp(19px,2.6vw,25px)}
@@ -125,7 +128,7 @@ html{scroll-padding-top:112px}section{padding-top:30px}
 }
 @media(min-width:760px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.cmp{font-size:14px}.cmp th,.cmp td{padding:9px 5px}}
-@media(max-width:420px){.days button{padding-inline:13px}.tabs button{padding:12px 13px}.learn{padding-inline:15px}}
+@media(max-width:420px){.days{width:100%}.days select{flex:1;min-width:0}.tabs button{padding:12px 13px}.learn{padding-inline:15px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
 .gate{max-width:440px;margin:8vh auto 0;padding-block:28px}
@@ -148,7 +151,7 @@ html{scroll-padding-top:112px}section{padding-top:30px}
 <header class="wrap" id="head">
   <div class="top"><span class="brand">جديد النهارده</span><div class="days" id="days" role="group" aria-label="اليوم"></div></div>
   <div class="tabs" id="tabs" role="group" aria-label="المجال"></div>
-  <div class="lead"><h1 id="line">بحمّل الجديد…</h1><p id="meta"></p></div>
+  <div class="lead"><p class="date" id="date" hidden></p><h1 id="line">بحمّل الجديد…</h1><p id="meta"></p></div>
 </header>
 <div class="concept" id="concept" hidden></div>
 <div class="wrap body" id="body" hidden>
@@ -189,16 +192,17 @@ const list=x=>Array.isArray(x)?x.filter(Boolean):[];
 const text=x=>x==null?'':String(x);
 const fmt=(t,o)=>new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',...o}).format(new Date(t));
 const cairo=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
-const long=d=>fmt(d+'T12:00:00Z',{weekday:'long',day:'numeric',month:'long'});
+const dayDate=(d,year)=>fmt(d+'T12:00:00Z',{weekday:'long'})+' '+Number(d.slice(8))+'/'+Number(d.slice(5,7))+(year?'/'+d.slice(0,4):'');
 const ago=d=>Math.round((Date.parse(cairo(new Date()))-Date.parse(d))/864e5);
-const label=d=>ago(d)===0?'النهارده':ago(d)===1?'امبارح':fmt(d+'T12:00:00Z',{weekday:'long',day:'numeric',month:'numeric'});
+const label=d=>dayDate(d)+(ago(d)===0?' (النهارده)':ago(d)===1?' (امبارح)':'');
 const link=s=>text(s&&s.url).startsWith('https://')?el('a',{href:s.url,target:'_blank',rel:'noopener noreferrer',textContent:text(s.name)||'المصدر'}):null;
 const key=s=>text(list(s.sources)[0]?.url||s.title);
 
 let read=new Set();
 try{read=new Set(JSON.parse(localStorage.getItem('gadeed-read')||'[]'))}catch{}
-const save=()=>{try{localStorage.setItem('gadeed-read',JSON.stringify([...read].slice(-300)))}catch{}};
-let days=[],open='',group='business',spy,guides=null;
+const save=()=>{try{localStorage.setItem('gadeed-read',JSON.stringify([...read].slice(-8000)))}catch{}};
+// days: the two newest, sent with the page. dates: every saved day. older: days opened from the history.
+let days=[],dates=[],older=new Map(),open='',group='business',spy,guides=null;
 
 const itemsOf=(d,g)=>list(d.items).filter(s=>groupOf(fieldOf(s))===g);
 const readIn=a=>a.filter(s=>read.has(key(s))).length;
@@ -232,7 +236,7 @@ const concept=c=>{
   $('concept').hidden=!c;if(!c)return;
   const bars=list(c.bars).filter(b=>Number(b.value)>0),max=Math.max(...bars.map(b=>Number(b.value)));
   $('concept').replaceChildren(el('div',{className:'wrap'},
-    el('div',{},el('p',{className:'small',textContent:'مفهوم النهارده'}),el('h2',{textContent:text(c.term)}),el('p',{className:'ar',textContent:text(c.ar)}),el('p',{textContent:text(c.plain)}),
+    el('div',{},el('p',{className:'small',textContent:'مفهوم اليوم'}),el('h2',{textContent:text(c.term)}),el('p',{className:'ar',textContent:text(c.ar)}),el('p',{textContent:text(c.plain)}),
       text(c.formula)?el('p',{className:'formula',textContent:text(c.formula)}):null,el('p',{textContent:text(c.takeaway)})),
     el('div',{},el('div',{},...bars.map(b=>{const i=el('i');i.style.width=Number(b.value)/max*100+'%';return el('div',{className:'bar'},el('div',{},el('span',{textContent:text(b.label)}),el('strong',{textContent:text(b.show)})),i)})),
       el('p',{textContent:text(c.example)}),el('p',{className:'small'},text(c.note)?text(c.note)+'. ':'','المصدر: ',link(c.source)))));
@@ -312,23 +316,48 @@ const apps=A=>[jump('apps'),
   sec('app-start','أبدأ منين؟','اقتراح بالترتيب، عشان ما تدفعش كتير قبل ما تتأكد إن فيه ناس هتشترك.',picks(A.start))];
 const showGuide=()=>{
   const g=guides[group];
-  $('days').hidden=true;$('concept').hidden=true;$('body').hidden=true;$('guide').hidden=false;
+  $('days').hidden=true;$('date').hidden=true;$('concept').hidden=true;$('body').hidden=true;$('guide').hidden=false;
   $('line').textContent=text(g.line);
   $('meta').textContent='الأسعار اتراجعت على المواقع الرسمية يوم '+shortDay(guides.checked)+'. الدولار بـ '+num(guides.fx.egp,2)+' جنيه، من غير ضرايب ولا عمولة البنك';
   $('guide').replaceChildren(...(group==='servers'?servers(g):apps(g)));
   $('foot').replaceChildren('أسعار العملات من ',el('a',{href:'https://www.exchangerate-api.com',target:'_blank',rel:'noopener noreferrer',textContent:'Exchange Rate API'}));
-  tabs(days.find(x=>x.day===open)||days[0]);
+  tabs(dayOf(open));
+};
+
+const dayOf=x=>days.find(d=>d.day===x)||older.get(x)||days[0];
+// The day picker: older day, list of all days by month, newer day.
+const picker=()=>{
+  const at=dates.indexOf(open),months=new Map();
+  for(const x of dates){const m=x.slice(0,7);months.set(m,[...(months.get(m)||[]),x])}
+  const pick=el('select',{onchange:()=>openDay(pick.value)},...[...months].map(([m,a])=>el('optgroup',{label:fmt(m+'-15T12:00:00Z',{month:'long',year:'numeric'})},...a.map(x=>el('option',{value:x,textContent:label(x)})))));
+  pick.value=open;pick.setAttribute('aria-label','اختار اليوم');
+  const step=(n,t,arrow)=>{const b=el('button',{textContent:arrow,title:t,disabled:!dates[at+n],onclick:()=>openDay(dates[at+n])});b.setAttribute('aria-label',t);return b};
+  $('days').replaceChildren(step(1,'اليوم اللي قبله','→'),pick,step(-1,'اليوم اللي بعده','←'));
+};
+let asked='';
+const openDay=async x=>{
+  asked=x;
+  if(!days.some(d=>d.day===x)&&!older.has(x)){
+    $('meta').textContent='بفتح '+dayDate(x)+'…';
+    try{
+      const r=await fetch('d/'+x+'.enc',{cache:'no-cache'});
+      if(!r.ok)throw 0;
+      const d=await unlock(secret,await r.json());
+      if(d.day!==x)throw 0;
+      older.set(x,d);
+    }catch{if(asked===x){picker();$('meta').textContent='مش قادر أفتح '+dayDate(x)+' دلوقتي. اتأكد من الإنترنت وجرّب تاني.'}return}
+  }
+  if(asked===x&&own(GROUPS,group)){open=x;show();scrollTo({top:0,behavior:'instant'})}
 };
 
 const show=()=>{
   if(own(GUIDES,group)){if(guides)return showGuide();group='business'}
   $('guide').hidden=true;$('days').hidden=false;
-  const d=days.find(x=>x.day===open)||days[0];open=d.day;
+  const d=dayOf(open);open=asked=d.day;
   const all=itemsOf(d,group),G=GROUPS[group];
-  $('days').replaceChildren(...days.map(x=>press(el('button',{textContent:label(x.day),onclick:()=>{open=x.day;show();scrollTo(0,0)}}),x.day===open)),
-    ...(days.length<2?[el('button',{disabled:true,textContent:'امبارح (من بكرة)'})]:[]));
-  $('line').textContent=text(d.lines&&d.lines[group])||text(d.line)||long(d.day);
-  $('meta').textContent=long(d.day)+(d.sources_ok?'، من '+text(d.sources_ok)+' مصدر':'')+(d===days[0]&&ago(d.day)>0?'. تحديث النهارده لسه ما نزلش':'');
+  picker();$('date').hidden=false;$('date').textContent='يوم '+dayDate(d.day,true);
+  $('line').textContent=text(d.lines&&d.lines[group])||text(d.line);
+  $('meta').textContent=[d.sources_ok?'متجمع من '+text(d.sources_ok)+' مصدر':'',d===days[0]&&ago(d.day)>0?'تحديث النهارده لسه ما نزلش':''].filter(Boolean).join('. ');
   concept(list(d.concepts).find(c=>c.group===group));
   const used=Object.keys(G.fields).filter(f=>all.some(s=>fieldOf(s)===f));
   $('fields').replaceChildren(...used.map(f=>{const a=el('a',{href:'#'+f},el('b',{style:'font-weight:500',textContent:G.fields[f][0]}),el('span'));a.dataset.f=f;return a}));
@@ -364,7 +393,7 @@ const put=data=>{
   const first=!days.length,atNew=first||open===days[0].day,y=scrollY,was=open;
   const got=list(data).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d.day)).sort((a,b)=>a.day<b.day?1:-1).slice(0,2);
   if(!got.length)throw 0;
-  days=got;guides=list(data).find(d=>d.guides)?.guides||null;gate(false);
+  days=got;dates=[...new Set([...got.map(d=>d.day),...list(list(data).find(d=>d.history)?.history).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x))])].sort().reverse();guides=list(data).find(d=>d.guides)?.guides||null;gate(false);
   if(atNew)open=days[0].day;
   show();
   if(first){const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}else if(open===was)scrollTo({top:y,behavior:'instant'});
@@ -380,7 +409,7 @@ const load=async()=>{
     if(!secret&&saved[0]===x.salt&&saved[1])secret=bytes(saved[1]);
     if(!secret)return gate(true);
     let data;
-    try{data=await unlock(secret,x)}catch{secret=null;ls.del('gadeed-key');days=[];return gate(true)}
+    try{data=await unlock(secret,x)}catch{secret=null;ls.del('gadeed-key');days=[];older.clear();return gate(true)}
     put(data);last=x.iv;seen=now;
   }catch{if(!days.length)$('line').textContent=DOWN}
 };

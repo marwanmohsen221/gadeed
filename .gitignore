@@ -4,3 +4,5 @@
 !days.enc
 !.nojekyll
 !.gitignore
+!d/
+!d/*.enc
