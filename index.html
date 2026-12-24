@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>جديد النهارده</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="جديد النهارده">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#10211a;--soft:#51635a;--rule:#d9e8df;--green:#0a7343;--deep:#075232;--mint:#eaf7ef;--lime:#c8f169}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(18px,4vw)}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,.brand,.tabs b{font-family:Alexandria,Tahoma,sans-serif;font-weight:700;text-wrap:balance}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-block:14px}
+.brand{font-size:20px;color:var(--green)}
+.days{display:flex;gap:4px;background:var(--mint);border-radius:999px;padding:4px}
+.days button{min-height:44px;padding-inline:18px;border-radius:999px;font-weight:500}
+.days button[aria-pressed=true]{background:var(--green);color:#fff}
+.days button:disabled{color:var(--soft);cursor:default}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tabs button{border:1.5px solid var(--rule);border-radius:14px;padding:14px 18px;min-height:72px;line-height:1.5}
+.tabs b{display:block;font-size:clamp(19px,2.6vw,25px)}
+.tabs span{font-size:15px;color:var(--soft)}
+.tabs button:hover{border-color:var(--green)}
+.tabs button[aria-pressed=true]{background:var(--mint);border-color:var(--green)}
+.tabs button[aria-pressed=true] b{color:var(--deep)}
+.lead{padding-block:26px 24px}
+.lead h1{font-size:clamp(25px,3.6vw,38px);line-height:1.45;max-width:24em}
+.lead p{color:var(--soft);font-size:15px;margin-top:8px}
+.concept{background:var(--deep);color:#fff}
+.concept .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 56px;padding-block:clamp(28px,4vw,48px);align-items:center}
+.concept h2{font-size:clamp(32px,5vw,50px);line-height:1.15;margin-top:4px}
+.concept .ar{color:var(--lime);font-weight:600;font-size:19px;margin-top:6px}
+.concept p{margin-top:12px}
+.concept .small{font-size:15px;color:#cfe6d9}
+.concept a{color:var(--lime)}
+.formula{display:inline-block;border:1px solid #4f8a6d;border-radius:10px;padding:8px 14px;font-weight:500}
+.bar{margin-top:14px}
+.bar div{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.6}
+.bar i{display:block;height:30px;border-radius:6px;background:var(--lime);margin-top:4px;min-width:4px}
+.bar:nth-child(n+2) i{background:#7fd6a0}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 56px;padding-block:0 40px}
+.side{position:sticky;top:0;align-self:start;padding-top:36px;max-height:100vh;overflow-y:auto}
+.meter{font-size:15px;color:var(--soft);padding-bottom:12px}
+.meter strong{color:var(--ink)}
+.track{height:10px;border-radius:9px;background:var(--mint);overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .35s}
+.fields a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:6px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.4}
+.fields a:hover{background:var(--mint)}
+.fields a[aria-current=true]{background:var(--mint);color:var(--deep)}
+.fields span{font-size:14px;color:var(--soft);font-weight:400;white-space:nowrap}
+section{padding-top:40px}
+section>h2{font-size:clamp(23px,3vw,30px);line-height:1.4;color:var(--green)}
+section>p{color:var(--soft);font-size:16px}
+article{padding-block:26px;border-bottom:1px solid var(--rule);max-width:46em}
+article h3{font-size:clamp(19px,2.2vw,23px);line-height:1.6}
+.by{font-size:15px;color:var(--soft)}
+article p{margin-top:8px}
+.learn{background:var(--mint);border-radius:14px;padding:14px 18px 16px;margin-top:16px}
+h4{font:600 16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--green)}
+.learn p,.use p{margin-top:2px}
+.use{margin-top:16px}
+.terms{margin:16px 0 0;font-size:16px;line-height:1.75}
+.terms div{margin-top:4px}
+.terms dt{display:inline;font-weight:600}
+.terms dd{display:inline;margin:0;color:var(--soft)}
+.src{font-size:15px;color:var(--soft);line-height:1.7}
+.src a{display:inline-block;padding-block:9px;margin-inline-end:16px}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;padding-inline:18px;border:1.5px solid var(--green);border-radius:999px;color:var(--green);font-weight:600}
+.done:hover{background:var(--mint)}
+.done[aria-pressed=true]{background:var(--green);color:#fff}
+.state{padding-block:60px;color:var(--soft)}
+.other{display:block;margin-top:36px;background:var(--green);color:#fff;border-radius:14px;padding:16px 24px;font-weight:600;min-height:56px}
+.other:hover{background:var(--deep)}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;padding-block:22px 48px}
+@media(max-width:820px){
+.concept .wrap{grid-template-columns:minmax(0,1fr)}
+.body{grid-template-columns:minmax(0,1fr)}
+.side{background:var(--bg);z-index:2;padding-block:10px 8px;margin-inline:calc(-1*max(18px,4vw));padding-inline:max(18px,4vw);border-bottom:1px solid var(--rule);overflow:visible;max-height:none}
+.meter{padding-bottom:8px}.track{height:7px;margin-top:3px}
+.fields{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.fields a{flex:none;min-height:44px;border:1px solid var(--rule);border-radius:999px;padding-inline:14px;font-size:15px}
+html{scroll-padding-top:112px}section{padding-top:30px}
+}
+@media(max-width:420px){.days button{padding-inline:13px}.tabs button{padding:12px 13px}.learn{padding-inline:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+.gate{max-width:440px;margin:8vh auto 0;padding-block:28px}
+.gate h1{font-size:28px;line-height:1.4;color:var(--green)}
+.gate p{color:var(--soft);margin-top:8px}
+.gate label{display:block;font-weight:600;margin-top:20px}
+.gate input{width:100%;height:52px;margin-top:6px;border:1.5px solid var(--rule);border-radius:12px;padding-inline:16px;font:17px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--ink);background:#fff}
+.gate button{width:100%;min-height:52px;margin-top:14px;border-radius:12px;background:var(--green);color:#fff;font-weight:600;text-align:center}
+.gate button:hover{background:var(--deep)}.gate button:disabled{opacity:.6}
+.gate .bad{color:#a11c1c;font-weight:500}
+</style>
+</head>
+<body>
+<form class="wrap gate" id="gate" hidden>
+  <h1>جديد النهارده</h1><p>اكتب الباسورد مرة واحدة، والجهاز ده هيفتكره.</p>
+  <input type="text" name="username" autocomplete="username" value="gadeed" hidden>
+  <label for="pw">الباسورد</label><input id="pw" type="password" autocomplete="current-password" dir="ltr" autocapitalize="off" spellcheck="false" required>
+  <button id="enter">افتح</button><p class="bad" id="bad" role="alert"></p>
+</form>
+<header class="wrap" id="head">
+  <div class="top"><span class="brand">جديد النهارده</span><div class="days" id="days" role="group" aria-label="اليوم"></div></div>
+  <div class="tabs" id="tabs" role="group" aria-label="المجال"></div>
+  <div class="lead"><h1 id="line">بحمّل الجديد…</h1><p id="meta"></p></div>
+</header>
+<div class="concept" id="concept" hidden></div>
+<div class="wrap body" id="body" hidden>
+  <div class="side"><div class="meter" aria-live="polite"><span id="count"></span><div class="track"><i id="fill"></i></div></div><nav class="fields" id="fields" aria-label="الأقسام"></nav></div>
+  <main id="main"></main>
+</div>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n};
+const press=(n,on)=>{n.setAttribute('aria-pressed',on);return n};
+const GROUPS={
+ business:{name:'Business',sub:'أرباح، استثمار، R&D، نمو',fields:{
+  profit:['الأرباح والهوامش','Profit وGross margin والتسعير والتكلفة'],
+  investors:['المستثمرين والتمويل','علاقات المستثمرين (IR) ونتايج الشركات والاستثمار'],
+  rnd:['R&D والابتكار','أبحاث وأفكار لسه في أولها'],
+  growth:['المبيعات والنمو','تسويق وعملاء وتجارة إلكترونية'],
+  strategy:['الإدارة والاستراتيجية','قرارات الشركات وإيه اللي نتعلمه منها']}},
+ tech:{name:'Tech',sub:'AI وأتمتة وأنظمة وSaaS',fields:{
+  agents:['AI Agents','أنظمة AI بتنفذ شغل لوحدها'],
+  automation:['AI Automation','ربط الأدوات وتشغيل الخطوات أوتوماتيك'],
+  systems:['Systems (CRM وERP)','أنظمة إدارة العملاء والشركات'],
+  saas:['SaaS','برامج بالاشتراك: بناء وبيع وأرقام'],
+  models:['AI Models','الموديلات الجديدة وتكلفتها'],
+  cloud:['Cloud والأمان','السيرفرات وحماية الأنظمة'],
+  dev:['البرمجة','أدوات وطرق شغل المطورين']}}};
+const OLD={ai:'models',agents:'agents',business:'saas',crm:'systems',cloud:'cloud',dev:'dev',social:'growth',tools:'automation',tech:'models'};
+const CHECK={official:'متأكد منه من المصدر الرسمي',multi:'متأكد منه من أكتر من مصدر',single:'منشور في مصدر واحد',excerpt:'من ملخص المصدر بس، الصفحة نفسها مقفولة'};
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const groupOf=f=>Object.keys(GROUPS).find(g=>own(GROUPS[g].fields,f));
+const fieldOf=s=>groupOf(s.field)?s.field:own(OLD,s.cat)?OLD[s.cat]:'models';
+const list=x=>Array.isArray(x)?x.filter(Boolean):[];
+const text=x=>x==null?'':String(x);
+const fmt=(t,o)=>new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',...o}).format(new Date(t));
+const cairo=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+const long=d=>fmt(d+'T12:00:00Z',{weekday:'long',day:'numeric',month:'long'});
+const ago=d=>Math.round((Date.parse(cairo(new Date()))-Date.parse(d))/864e5);
+const label=d=>ago(d)===0?'النهارده':ago(d)===1?'امبارح':fmt(d+'T12:00:00Z',{weekday:'long',day:'numeric',month:'numeric'});
+const link=s=>text(s&&s.url).startsWith('https://')?el('a',{href:s.url,target:'_blank',rel:'noopener noreferrer',textContent:text(s.name)||'المصدر'}):null;
+const key=s=>text(list(s.sources)[0]?.url||s.title);
+
+let read=new Set();
+try{read=new Set(JSON.parse(localStorage.getItem('gadeed-read')||'[]'))}catch{}
+const save=()=>{try{localStorage.setItem('gadeed-read',JSON.stringify([...read].slice(-300)))}catch{}};
+let days=[],open='',group='business',spy;
+
+const itemsOf=(d,g)=>list(d.items).filter(s=>groupOf(fieldOf(s))===g);
+const readIn=a=>a.filter(s=>read.has(key(s))).length;
+
+const progress=d=>{
+  const all=itemsOf(d,group),n=readIn(all);
+  $('count').replaceChildren(...(n&&n===all.length?[el('strong',{textContent:'خلّصت القسم ده كله. عاش!'})]:['قريت ',el('strong',{textContent:n+' من '+all.length})]));
+  $('fill').style.width=(all.length?n/all.length*100:0)+'%';
+  for(const a of $('fields').children){const f=all.filter(s=>fieldOf(s)===a.dataset.f);a.lastChild.textContent=readIn(f)+'/'+f.length}
+  $('tabs').replaceChildren(...Object.entries(GROUPS).map(([g,v])=>{const i=itemsOf(d,g);return press(el('button',{id:'tab-'+g,onclick:()=>go(g)},el('b',{textContent:v.name}),el('span',{textContent:v.sub+'. قريت '+readIn(i)+' من '+i.length})),g===group)}));
+};
+
+const story=(s,d)=>{
+  const k=key(s),part=(c,h,t)=>text(t)?el('div',{className:c},el('h4',{textContent:h}),el('p',{textContent:text(t)})):null;
+  const terms=list(s.terms).filter(t=>text(t.t));
+  const by=[text(s.company),isNaN(Date.parse(s.published))?'':fmt(s.published,{day:'numeric',month:'long'})].filter(Boolean).join('، ');
+  const b=el('button',{className:'done',onclick:()=>{read.delete(k)||read.add(k);save();paint();progress(d)}});
+  const paint=()=>{press(b,read.has(k));b.textContent=read.has(k)?'قريتها':'علّم إني قريتها'};
+  paint();
+  return el('article',{},el('h3',{textContent:text(s.title)}),el('p',{className:'by',textContent:by}),el('p',{textContent:text(s.what)}),
+    part('learn','اتعلم منها',s.learn||s.means),part('use','طبّقها على شغلك (اقتراح)',s.use),
+    terms.length?el('dl',{className:'terms'},...terms.map(t=>el('div',{},el('dt',{textContent:text(t.t)+': '}),el('dd',{textContent:text(t.d)})))):null,
+    el('p',{className:'src'},(own(CHECK,s.check)?CHECK[s.check]:CHECK.single)+(text(s.note)?'. '+text(s.note):'')+'.',el('br'),...list(s.sources).map(link)),b);
+};
+
+const concept=c=>{
+  $('concept').hidden=!c;if(!c)return;
+  const bars=list(c.bars).filter(b=>Number(b.value)>0),max=Math.max(...bars.map(b=>Number(b.value)));
+  $('concept').replaceChildren(el('div',{className:'wrap'},
+    el('div',{},el('p',{className:'small',textContent:'مفهوم النهارده'}),el('h2',{textContent:text(c.term)}),el('p',{className:'ar',textContent:text(c.ar)}),el('p',{textContent:text(c.plain)}),
+      text(c.formula)?el('p',{className:'formula',textContent:text(c.formula)}):null,el('p',{textContent:text(c.takeaway)})),
+    el('div',{},el('div',{},...bars.map(b=>{const i=el('i');i.style.width=Number(b.value)/max*100+'%';return el('div',{className:'bar'},el('div',{},el('span',{textContent:text(b.label)}),el('strong',{textContent:text(b.show)})),i)})),
+      el('p',{textContent:text(c.example)}),el('p',{className:'small'},text(c.note)?text(c.note)+'. ':'','المصدر: ',link(c.source)))));
+};
+
+const show=()=>{
+  const d=days.find(x=>x.day===open)||days[0];open=d.day;
+  const all=itemsOf(d,group),G=GROUPS[group];
+  $('days').replaceChildren(...days.map(x=>press(el('button',{textContent:label(x.day),onclick:()=>{open=x.day;show();scrollTo(0,0)}}),x.day===open)),
+    ...(days.length<2?[el('button',{disabled:true,textContent:'امبارح (من بكرة)'})]:[]));
+  $('line').textContent=text(d.lines&&d.lines[group])||text(d.line)||long(d.day);
+  $('meta').textContent=long(d.day)+(d.sources_ok?'، من '+text(d.sources_ok)+' مصدر':'')+(d===days[0]&&ago(d.day)>0?'. تحديث النهارده لسه ما نزلش':'');
+  concept(list(d.concepts).find(c=>c.group===group));
+  const used=Object.keys(G.fields).filter(f=>all.some(s=>fieldOf(s)===f));
+  $('fields').replaceChildren(...used.map(f=>{const a=el('a',{href:'#'+f},el('b',{style:'font-weight:500',textContent:G.fields[f][0]}),el('span'));a.dataset.f=f;return a}));
+  const next=group==='business'?'tech':'business';
+  $('main').replaceChildren(...(used.length?used.map(f=>el('section',{id:f},el('h2',{textContent:G.fields[f][0]}),el('p',{textContent:G.fields[f][1]}),...all.filter(s=>fieldOf(s)===f).map(s=>story(s,d)))):[el('p',{className:'state',textContent:'مفيش حاجة جديدة موثوقة في المجال ده في اليوم ده.'})]),
+    el('button',{className:'other',textContent:'كمّل على '+GROUPS[next].name,onclick:()=>go(next)}));
+  $('foot').textContent=d.updated?'آخر تحديث: '+fmt(d.updated,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):'';
+  $('body').hidden=false;progress(d);
+  spy&&spy.disconnect();
+  spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of $('fields').children){const on=a.dataset.f===e.target.id;a.setAttribute('aria-current',on);if(on){const r=$('fields'),x=a.getBoundingClientRect(),y=r.getBoundingClientRect();if(x.left<y.left||x.right>y.right)r.scrollBy({left:x.left-y.left-(y.width-x.width)/2})}}},{rootMargin:'-20% 0px -70% 0px'});
+  for(const s of $('main').querySelectorAll('section'))spy.observe(s);
+};
+const go=g=>{group=g;show();history.replaceState(null,'','#'+g);scrollTo({top:0,behavior:'instant'});$('tab-'+g).focus({preventScroll:true})};
+const fromHash=()=>{
+  const h=location.hash.slice(1),g=own(GROUPS,h)?h:groupOf(h);
+  if(!g)return false;
+  if(g!==group){group=g;if(days.length)show()}
+  return true;
+};
+addEventListener('hashchange',()=>{if(days.length&&fromHash())document.getElementById(location.hash.slice(1))?.scrollIntoView()});
+const DOWN='مش قادر أوصل للمحتوى دلوقتي. اتأكد من الإنترنت وافتح الصفحة تاني.';
+const bytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),b64=u=>btoa(String.fromCharCode(...u));
+const AES={name:'AES-GCM',length:256};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+let last='',seen='',box=null,secret=null;
+const unlock=async(raw,x)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(x.iv)},await crypto.subtle.importKey('raw',raw,AES,false,['decrypt']),bytes(x.data))));
+const derive=async(pw,x)=>{
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes(x.salt),iterations:x.iter},base,256));
+};
+const gate=on=>{$('gate').hidden=!on;$('head').hidden=on;if(on){$('concept').hidden=true;$('body').hidden=true}};
+const put=data=>{
+  const first=!days.length,atNew=first||open===days[0].day,y=scrollY,was=open;
+  const got=list(data).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d.day)).sort((a,b)=>a.day<b.day?1:-1).slice(0,2);
+  if(!got.length)throw 0;
+  days=got;gate(false);
+  if(atNew)open=days[0].day;
+  show();
+  if(first){const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}else if(open===was)scrollTo({top:y,behavior:'instant'});
+};
+const load=async()=>{
+  try{
+    const r=await fetch('days.enc?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const x=await r.json(),now=cairo(new Date());
+    if(x.iv===last&&now===seen)return;
+    box=x;
+    const saved=(ls.get('gadeed-key')||'').split('|');
+    if(!secret&&saved[0]===x.salt&&saved[1])secret=bytes(saved[1]);
+    if(!secret)return gate(true);
+    let data;
+    try{data=await unlock(secret,x)}catch{secret=null;ls.del('gadeed-key');days=[];return gate(true)}
+    put(data);last=x.iv;seen=now;
+  }catch{if(!days.length)$('line').textContent=DOWN}
+};
+$('gate').addEventListener('submit',async e=>{
+  e.preventDefault();$('bad').textContent='';$('enter').disabled=true;$('enter').textContent='بفتح…';
+  try{
+    const raw=await derive($('pw').value.trim(),box),data=await unlock(raw,box);
+    secret=raw;ls.set('gadeed-key',box.salt+'|'+b64(raw));$('pw').value='';
+    put(data);last=box.iv;seen=cairo(new Date());scrollTo(0,0);
+  }catch{$('bad').textContent='الباسورد مش صح. جرّب تاني.';$('pw').select()}
+  $('enter').disabled=false;$('enter').textContent='افتح';
+});
+fromHash();load();
+document.addEventListener('visibilitychange',()=>document.hidden||load());
+setInterval(()=>document.hidden||load(),600000);
+}
+</script>
+</body>
+</html>
