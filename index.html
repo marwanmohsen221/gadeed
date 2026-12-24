@@ -80,6 +80,36 @@ h4{font:600 16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--green)
 .done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;padding-inline:18px;border:1.5px solid var(--green);border-radius:999px;color:var(--green);font-weight:600}
 .done:hover{background:var(--mint)}
 .done[aria-pressed=true]{background:var(--green);color:#fff}
+/* guides */
+.guide{padding-bottom:40px}
+.guide section{padding-top:36px}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:4px}
+.jump a{flex:none;display:flex;align-items:center;min-height:44px;border:1px solid var(--rule);border-radius:999px;padding-inline:16px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.jump a:hover{background:var(--mint)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 40px;margin:18px 0 0}
+.pair dt{font-weight:600;color:var(--deep)}.pair dd{margin:0}
+.cmp{width:100%;border-collapse:collapse;margin-top:26px;line-height:1.6;font-size:16px;table-layout:fixed}
+.cmp th,.cmp td{text-align:start;vertical-align:top;padding:11px 8px;border-bottom:1px solid var(--rule);overflow-wrap:break-word}
+.cmp thead th{background:var(--deep);color:#fff;border:0}
+.cmp tbody th{color:var(--green);font-weight:600}
+.sub{font-size:19px;margin-top:28px;line-height:1.6}
+.plans{list-style:none;margin:6px 0 0;padding:0}
+.plans li{padding-block:16px;border-bottom:1px solid var(--rule)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;line-height:1.6}
+.row b{font-weight:600}.row .price{font-weight:600;color:var(--green);font-size:19px}
+.plans .bar{margin:4px 0 6px}.plans .bar i,.calc .bar i{height:14px;background:var(--green);margin:0}
+.plans li:first-child .bar i{background:#4fb87f}
+.fine{font-size:15px;color:var(--soft);line-height:1.75}
+.moved{display:inline-block;background:var(--lime);color:var(--deep);border-radius:8px;padding:0 10px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;list-style:none;margin:18px 0 0;padding:0}
+.steps li{background:var(--mint);border-radius:14px;padding:14px 16px;line-height:1.7}.steps b{display:block;color:var(--deep)}
+.calc{background:var(--mint);border-radius:18px;padding:clamp(16px,3vw,30px);margin-top:18px}
+.inputs{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:14px}
+bdi{white-space:nowrap}
+.inputs label{font-weight:500;font-size:16px;line-height:1.6}
+.inputs input,.inputs select{display:block;width:100%;height:48px;margin-top:4px;border:1.5px solid #b9d6c6;border-radius:12px;background:#fff;color:var(--ink);padding-inline:14px;font:17px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+.out{margin-top:22px}.out .bar{margin-top:16px}
+.left{background:var(--deep);color:#fff;border-radius:14px;padding:16px 20px;margin-top:22px}.left strong{color:var(--lime)}
 .state{padding-block:60px;color:var(--soft)}
 .other{display:block;margin-top:36px;background:var(--green);color:#fff;border-radius:14px;padding:16px 24px;font-weight:600;min-height:56px}
 .other:hover{background:var(--deep)}
@@ -93,6 +123,8 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;padding
 .fields a{flex:none;min-height:44px;border:1px solid var(--rule);border-radius:999px;padding-inline:14px;font-size:15px}
 html{scroll-padding-top:112px}section{padding-top:30px}
 }
+@media(min-width:760px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.cmp{font-size:14px}.cmp th,.cmp td{padding:9px 5px}}
 @media(max-width:420px){.days button{padding-inline:13px}.tabs button{padding:12px 13px}.learn{padding-inline:15px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
@@ -123,6 +155,7 @@ html{scroll-padding-top:112px}section{padding-top:30px}
   <div class="side"><div class="meter" aria-live="polite"><span id="count"></span><div class="track"><i id="fill"></i></div></div><nav class="fields" id="fields" aria-label="الأقسام"></nav></div>
   <main id="main"></main>
 </div>
+<main class="wrap guide" id="guide" hidden></main>
 <footer><div class="wrap" id="foot"></div></footer>
 <script>
 {
@@ -144,6 +177,9 @@ const GROUPS={
   models:['AI Models','الموديلات الجديدة وتكلفتها'],
   cloud:['Cloud والأمان','السيرفرات وحماية الأنظمة'],
   dev:['البرمجة','أدوات وطرق شغل المطورين']}}};
+const GUIDES={
+ servers:{name:'السيرفرات',sub:'VPS وCloud وأسعارهم',parts:{'srv-diff':'الفرق بينهم','srv-vps':'أسعار الـ VPS','srv-cloud':'أسعار الـ Cloud','srv-platform':'Vercel وإخواتها','srv-shared':'استضافة المواقع','srv-choose':'أختار إيه؟'}},
+ apps:{name:'تطبيق فيديو',sub:'تكلفة تطبيق زي Watch It',parts:{'app-how':'بيشتغل إزاي','app-calc':'احسبها','app-fees':'كل البنود','app-market':'أسعار السوق','app-start':'أبدأ منين'}}};
 const OLD={ai:'models',agents:'agents',business:'saas',crm:'systems',cloud:'cloud',dev:'dev',social:'growth',tools:'automation',tech:'models'};
 const CHECK={official:'متأكد منه من المصدر الرسمي',multi:'متأكد منه من أكتر من مصدر',single:'منشور في مصدر واحد',excerpt:'من ملخص المصدر بس، الصفحة نفسها مقفولة'};
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -162,7 +198,7 @@ const key=s=>text(list(s.sources)[0]?.url||s.title);
 let read=new Set();
 try{read=new Set(JSON.parse(localStorage.getItem('gadeed-read')||'[]'))}catch{}
 const save=()=>{try{localStorage.setItem('gadeed-read',JSON.stringify([...read].slice(-300)))}catch{}};
-let days=[],open='',group='business',spy;
+let days=[],open='',group='business',spy,guides=null;
 
 const itemsOf=(d,g)=>list(d.items).filter(s=>groupOf(fieldOf(s))===g);
 const readIn=a=>a.filter(s=>read.has(key(s))).length;
@@ -172,7 +208,11 @@ const progress=d=>{
   $('count').replaceChildren(...(n&&n===all.length?[el('strong',{textContent:'خلّصت القسم ده كله. عاش!'})]:['قريت ',el('strong',{textContent:n+' من '+all.length})]));
   $('fill').style.width=(all.length?n/all.length*100:0)+'%';
   for(const a of $('fields').children){const f=all.filter(s=>fieldOf(s)===a.dataset.f);a.lastChild.textContent=readIn(f)+'/'+f.length}
-  $('tabs').replaceChildren(...Object.entries(GROUPS).map(([g,v])=>{const i=itemsOf(d,g);return press(el('button',{id:'tab-'+g,onclick:()=>go(g)},el('b',{textContent:v.name}),el('span',{textContent:v.sub+'. قريت '+readIn(i)+' من '+i.length})),g===group)}));
+  tabs(d);
+};
+const tabs=d=>{
+  $('tabs').replaceChildren(...Object.entries(GROUPS).map(([g,v])=>{const i=itemsOf(d,g);return press(el('button',{id:'tab-'+g,onclick:()=>go(g)},el('b',{textContent:v.name}),el('span',{textContent:v.sub+'. قريت '+readIn(i)+' من '+i.length})),g===group)}),
+    ...(guides?Object.entries(GUIDES).map(([g,v])=>press(el('button',{id:'tab-'+g,onclick:()=>go(g)},el('b',{textContent:v.name}),el('span',{textContent:v.sub})),g===group)):[]));
 };
 
 const story=(s,d)=>{
@@ -198,7 +238,91 @@ const concept=c=>{
       el('p',{textContent:text(c.example)}),el('p',{className:'small'},text(c.note)?text(c.note)+'. ':'','المصدر: ',link(c.source)))));
 };
 
+// ---- price guides ----
+const num=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=p=>p.cur==='EUR'?p.price/guides.fx.eur:p.price;
+const own$=(n,c)=>(c==='EUR'?'€':'$')+num(n,n%1?2:0);
+const egp=n=>num(Math.round(n*guides.fx.egp))+' جنيه';
+const shortDay=d=>/^\d{4}-\d\d-\d\d$/.test(d)?fmt(d+'T12:00:00Z',{day:'numeric',month:'long'}):'';
+const bar=(v,max)=>{const i=el('i');i.style.width=Math.max(v/max*100,1)+'%';return el('div',{className:'bar'},i)};
+const ltr=t=>el('bdi',{dir:'ltr',textContent:t});
+// sizes and prices keep their own direction inside Arabic text
+const rich=t=>text(t).split(/(\d[\d.,]*(?: (?:vCPU|CPU|[MGT]B)(?: (?:RAM|NVMe|SSD))?|[$€]))/).map((x,i)=>i%2?ltr(x):x);
+const sec=(id,h,p,...kids)=>el('section',{id},el('h2',{textContent:h}),p?el('p',{},...rich(p)):null,...kids);
+const jump=g=>el('nav',{className:'jump'},...Object.entries(GUIDES[g].parts).map(([id,t])=>el('a',{href:'#'+id,textContent:t})));
+const moved=p=>p.was&&p.changed?el('span',{className:'moved'},'السعر اتغير يوم '+shortDay(p.changed)+'، كان ',ltr(own$(p.was,p.cur))):null;
+const from=p=>el('p',{className:'fine'},...rich(p.note),text(p.note)?'. ':'',link({url:p.url,name:'صفحة السعر'}),p.seen?'، اتراجعت '+shortDay(p.seen):'');
+const plans=(group,bars)=>{
+  const a=list(guides.servers.plans).filter(p=>p.group===group).sort((x,y)=>usd(x)-usd(y)),max=Math.max(...a.map(usd));
+  return el('ul',{className:'plans'},...a.map(p=>el('li',{},el('div',{className:'row'},el('b',{},ltr(p.name+' '+p.plan)),el('span',{className:'price'},ltr(own$(p.price,p.cur)),' في الشهر')),
+    bars?bar(usd(p),max):null,el('p',{className:'fine'},...rich(p.spec),'. حوالي '+egp(usd(p))+' في الشهر.'),moved(p),from(p))));
+};
+const picks=a=>el('ul',{className:'plans'},...list(a).map(c=>el('li',{},el('b',{textContent:text(c.need)}),el('p',{className:'price',style:'color:var(--green);font-weight:600',textContent:text(c.pick)}),el('p',{className:'fine',textContent:text(c.why)}))));
+const servers=G=>[jump('servers'),
+  sec('srv-diff','الفرق بينهم إيه؟','',el('dl',{className:'pair'},...G.kinds.map(k=>el('div',{},el('dt',{textContent:k.t}),el('dd',{textContent:k.d})))),
+    el('table',{className:'cmp'},el('thead',{},el('tr',{},el('th'),...G.table.cols.map(c=>el('th',{scope:'col',textContent:c})))),el('tbody',{},...G.table.rows.map(([h,...r])=>el('tr',{},el('th',{scope:'row',textContent:h}),...r.map(c=>el('td',{textContent:c}))))))),
+  sec('srv-vps','أسعار الـ VPS','نفس الرام عند كل شركة، من الأرخص للأغلى. الشريط الأقصر أرخص.',el('h3',{className:'sub',},ltr('4 GB RAM'),': مشروع صغير أو تجربة'),plans('vps4',true),el('h3',{className:'sub',},ltr('8 GB RAM'),': كذا خدمة أو CRM لعميل'),plans('vps8',true)),
+  sec('srv-cloud','أسعار الـ Cloud','سيرفر 2 vCPU و4 GB RAM، محسوب على إنه شغال 730 ساعة في الشهر.',plans('cloud',true)),
+  sec('srv-platform','Vercel وإخواتها','دي أسعار البداية. الخطط مش زي بعض، فما تقارنش بالرقم لوحده.',plans('platform')),
+  sec('srv-shared','استضافة المواقع الجاهزة','للمواقع وWordPress، من غير ما تدير سيرفر.',plans('shared')),
+  sec('srv-choose','أختار إيه؟','اقتراحات مني على حسب نوع الشغل، مش قواعد.',picks(G.choose))];
+
+// Every formula follows the pricing page of the service named; the rates come from guides.json.
+const videoCosts=(A,v)=>{
+  const R=Object.fromEntries(A.rates.map(r=>[r.id,r])),q=v.q,minutes=v.users*v.hours*60,store=v.library*60;
+  const gb=minutes*60*A.mbps.play[q]/8/1000,kept=store*60*A.mbps.ladder[q]/8/1000;
+  const tier=(n,t)=>{let c=0;for(const [size,p] of t){const x=size==null?n:Math.min(n,size);c+=x*p;n-=x;if(n<=0)break}return c};
+  const tb=t=>tier(gb/1000,t.map(([size,p])=>[size,p*1000])); // tiers are in TB, prices per GB
+  return {gb,list:[
+    ['Bunny (شبكة Volume)',Math.max(1,tb(R.bunny.volume)+kept*R.bunny.store_gb),'أرخص، بس نقط التوزيع 10 بس'],
+    ['Bunny (الشبكة العادية)',Math.max(1,gb*R.bunny.mea_gb+kept*R.bunny.store_gb),'بسعر الشرق الأوسط وأفريقيا'],
+    ['Mux',Math.max(0,Math.max(0,minutes-R.mux.free_minutes)*R.mux.deliver[q]+store*R.mux.store[q]-R.mux.credit),'أول 100 ألف دقيقة مجاني، و20$ رصيد'],
+    ['Cloudflare Stream',Math.ceil(store/1000)*R.cfstream.store1000+minutes/1000*R.cfstream.deliver1000,'نفس السعر لأي جودة'],
+    ['AWS CloudFront + S3',tb(R.cloudfront.tiers)+kept*R.cloudfront.store_gb,'من غير تكلفة الـ encoding'],
+  ].sort((a,b)=>a[1]-b[1])};
+};
+const calc=A=>{
+  let v={users:1000,hours:10,library:100,q:'720',price:100};
+  try{const o=JSON.parse(ls.get('gadeed-calc')||'{}');for(const k in v)if(k==='q'?own(A.mbps.play,o.q):Number.isFinite(o[k])&&o[k]>=0)v[k]=o[k]}catch{}
+  const out=el('div',{className:'out'});out.setAttribute('aria-live','polite');
+  const draw=()=>{
+    const {gb,list:c}=videoCosts(A,v),max=Math.max(...c.map(x=>x[1]),1),low=c[0][1],high=c[c.length-1][1];
+    const net=v.price*(1-A.cut),per=n=>v.users?n*guides.fx.egp/v.users:0;
+    out.replaceChildren(el('p',{},'ده معناه ',el('strong',{textContent:num(v.users*v.hours)+' ساعة مشاهدة'}),' و',el('strong',{},ltr(num(gb)+' GB')),' نقل في الشهر.'),
+      ...c.map(([n,x,note])=>el('div',{},el('div',{className:'row',style:'margin-top:14px'},el('b',{textContent:n}),el('span',{className:'price'},ltr('$'+num(x)),' في الشهر')),bar(x,max),el('p',{className:'fine',textContent:note+'. حوالي '+egp(x)}))),
+      el('div',{className:'left'},el('p',{},'من كل مشترك بيدفع '+num(v.price)+' جنيه: المتجر بياخد '+num(A.cut*100)+'%، ويفضل ',el('strong',{textContent:num(net,1)+' جنيه'}),'.'),
+        el('p',{},'الفيديو لوحده بيكلفك من ',el('strong',{textContent:num(per(low),1)+' لـ '+num(per(high),1)+' جنيه'}),' للمشترك في الشهر، على حسب الخدمة.'),
+        el('p',{},net<per(high)?'في الخدمة الأغلى، الفيديو لوحده أكتر من اللي داخلك من المشترك.':'اللي بيفضل بعد كده بيغطي المحتوى والتسويق والفريق والضرايب.')));
+  };
+  const field=(k,t)=>{const i=el('input',{id:'c-'+k,type:'number',min:0,max:1e7,inputMode:'numeric',value:v[k],oninput:()=>{v[k]=Math.min(1e7,Math.max(0,Number(i.value)||0));ls.set('gadeed-calc',JSON.stringify(v));draw()}});return el('label',{},t,i)};
+  const pick=el('select',{id:'c-q',onchange:()=>{v.q=pick.value;ls.set('gadeed-calc',JSON.stringify(v));draw()}},el('option',{value:'720',textContent:'720p (HD)'}),el('option',{value:'1080',textContent:'1080p (Full HD)'}));pick.value=v.q;
+  draw();
+  return el('div',{className:'calc'},el('div',{className:'inputs'},field('users','عدد المشتركين'),field('hours','ساعات المشاهدة للواحد في الشهر'),field('library','ساعات المحتوى في المكتبة'),field('price','سعر الاشتراك في الشهر بالجنيه'),el('label',{},'الجودة',pick)),out);
+};
+const apps=A=>[jump('apps'),
+  sec('app-how','بيشتغل إزاي','الفيديو بيعدي على 5 خطوات، وكل خطوة ليها تكلفة.',el('ol',{className:'steps'},...A.steps.map(s=>el('li',{},el('b',{textContent:s.t}),s.d)))),
+  sec('app-calc','احسبها بنفسك','غيّر الأرقام وشوف فاتورة الفيديو عند كل خدمة.',calc(A),
+    el('p',{className:'fine',style:'margin-top:12px'},'حساب تقريبي: 720p بـ '+A.mbps.play['720']+' ميجابت في الثانية و1080p بـ '+A.mbps.play['1080']+'، من ',link({url:A.mbps.url,name:'ترشيحات Apple'}),'. من غير خصومات الكميات ولا الضرايب ولا DRM ولا السيرفر. أسعار الخدمات: ',...A.rates.filter(r=>r.name).flatMap(r=>[link({url:r.url,name:r.name}),' ']))),
+  sec('app-fees','كل البنود اللي هتدفعها','كل بند بيتحسب على أساس إيه.',el('ul',{className:'plans'},...A.fees.map(f=>el('li',{},el('b',{textContent:f.name}),el('p',{textContent:f.how}),el('p',{style:'color:var(--green);font-weight:600'},...rich(f.cost)),
+    f.changed?el('span',{className:'moved',textContent:'اتغير يوم '+shortDay(f.changed)}):null,
+    f.tab?el('p',{className:'src'},el('a',{href:'#'+f.tab,textContent:'افتح تاب السيرفرات'})):f.url?el('p',{className:'src'},link({url:f.url,name:'المصدر الرسمي'})):null)))),
+  sec('app-market','الناس بتدفع كام في السوق','زي ما مكتوبة في App Store مصر. العروض والدفع من بره التطبيق ممكن يختلفوا.',el('ul',{className:'plans'},...A.market.map(m=>el('li',{},el('div',{className:'row'},el('b',{},ltr(m.name+' '+m.plan)),el('span',{className:'price',textContent:num(m.price,m.price%1?2:0)+' جنيه في الشهر'})),
+    m.was&&m.changed?el('span',{className:'moved',textContent:'السعر اتغير يوم '+shortDay(m.changed)+'، كان '+num(m.was,m.was%1?2:0)}):null,
+    el('p',{className:'fine'},m.year?'أو '+num(m.year,2)+' جنيه في السنة. ':'',link({url:m.url,name:'صفحة App Store'}),m.seen?'، اتراجعت '+shortDay(m.seen):''))))),
+  sec('app-start','أبدأ منين؟','اقتراح بالترتيب، عشان ما تدفعش كتير قبل ما تتأكد إن فيه ناس هتشترك.',picks(A.start))];
+const showGuide=()=>{
+  const g=guides[group];
+  $('days').hidden=true;$('concept').hidden=true;$('body').hidden=true;$('guide').hidden=false;
+  $('line').textContent=text(g.line);
+  $('meta').textContent='الأسعار اتراجعت على المواقع الرسمية يوم '+shortDay(guides.checked)+'. الدولار بـ '+num(guides.fx.egp,2)+' جنيه، من غير ضرايب ولا عمولة البنك';
+  $('guide').replaceChildren(...(group==='servers'?servers(g):apps(g)));
+  $('foot').replaceChildren('أسعار العملات من ',el('a',{href:'https://www.exchangerate-api.com',target:'_blank',rel:'noopener noreferrer',textContent:'Exchange Rate API'}));
+  tabs(days.find(x=>x.day===open)||days[0]);
+};
+
 const show=()=>{
+  if(own(GUIDES,group)){if(guides)return showGuide();group='business'}
+  $('guide').hidden=true;$('days').hidden=false;
   const d=days.find(x=>x.day===open)||days[0];open=d.day;
   const all=itemsOf(d,group),G=GROUPS[group];
   $('days').replaceChildren(...days.map(x=>press(el('button',{textContent:label(x.day),onclick:()=>{open=x.day;show();scrollTo(0,0)}}),x.day===open)),
@@ -219,12 +343,12 @@ const show=()=>{
 };
 const go=g=>{group=g;show();history.replaceState(null,'','#'+g);scrollTo({top:0,behavior:'instant'});$('tab-'+g).focus({preventScroll:true})};
 const fromHash=()=>{
-  const h=location.hash.slice(1),g=own(GROUPS,h)?h:groupOf(h);
+  const h=location.hash.slice(1),g=own(GROUPS,h)||own(GUIDES,h)?h:groupOf(h)||Object.keys(GUIDES).find(k=>own(GUIDES[k].parts,h));
   if(!g)return false;
   if(g!==group){group=g;if(days.length)show()}
   return true;
 };
-addEventListener('hashchange',()=>{if(days.length&&fromHash())document.getElementById(location.hash.slice(1))?.scrollIntoView()});
+addEventListener('hashchange',()=>{if(days.length&&fromHash()){const t=document.getElementById(location.hash.slice(1));t?t.scrollIntoView():scrollTo(0,0)}});
 const DOWN='مش قادر أوصل للمحتوى دلوقتي. اتأكد من الإنترنت وافتح الصفحة تاني.';
 const bytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),b64=u=>btoa(String.fromCharCode(...u));
 const AES={name:'AES-GCM',length:256};
@@ -235,12 +359,12 @@ const derive=async(pw,x)=>{
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes(x.salt),iterations:x.iter},base,256));
 };
-const gate=on=>{$('gate').hidden=!on;$('head').hidden=on;if(on){$('concept').hidden=true;$('body').hidden=true}};
+const gate=on=>{$('gate').hidden=!on;$('head').hidden=on;if(on)for(const i of ['concept','body','guide'])$(i).hidden=true};
 const put=data=>{
   const first=!days.length,atNew=first||open===days[0].day,y=scrollY,was=open;
   const got=list(data).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d.day)).sort((a,b)=>a.day<b.day?1:-1).slice(0,2);
   if(!got.length)throw 0;
-  days=got;gate(false);
+  days=got;guides=list(data).find(d=>d.guides)?.guides||null;gate(false);
   if(atNew)open=days[0].day;
   show();
   if(first){const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}else if(open===was)scrollTo({top:y,behavior:'instant'});
